@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+    <link rel="shortcut icon" type="x-icon" href="logo1.webp" class="web-page-logo">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: "poppins", sans-serif;
+            text-decoration: none;
+      }
+  
+        .TOP {
+            margin-left: 95%;
+            position: relative;
+            bottom: 30PX;
+            position: fixed;
+            font-size: 25PX;
+            font-weight: bold;
+            padding: 5PX;
+            border-radius: 50%;
+            width: 40PX;
+            height: 40PX;
+            border: none;
+            color: #FFF;
+            background: #ed913c;
+            transition: 0.3s;
+        }
+
+        .TOP:hover {
+            background: #000;
+            color: #fff;
+        }
+
+        body {
+            background-color: #f4f6f7;
+            overflow-x: hidden;
+            /* Prevents horizontal scrolling */
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            height: 55px;
+            position: fixed;
+            width: 100%;
+            background-color: #eaebec;
+            border-bottom: 2px solid #ffffff;
+            z-index: 1000;
+        }
+
+        .logo {
+            margin-top: 10px;
+            margin-left: 20px;
+            display: flex;
+        }
+
+        .logo p {
+            font-size: 28px;
+            font-weight: bold;
+            font-style: italic;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            margin-left: 20px;
+        }
+
+        .nav {
+            margin-top: 17px;
+        }
+
+        .nav a {
+            color: #000;
+            font-weight: bold;
+            margin-right: 30px;
+            position: relative;
+            transition: 0.3s ease;
+            letter-spacing: 1px;
+
+        }
+
+        .nav a:hover {
+            color: #f2aa66;
+            position: relative;
+        }
+
+        .nav a::before {
+            content: '';
+            top: 100%;
+            left: 0;
+            position: absolute;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: #f2aa66;
+            transition: 0.3s ease;
+        }
+
+        .nav a:hover::before {
+            width: 100%;
+        }
+
+        .cart {
+            height: max-content;
+            margin-right: 20px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .cart-png {
+            height: 26px;
+            cursor: pointer;
+            padding: 5px;
+            margin-top: 10px;
+            border-radius: 50%;
+            transition: 0.3s;
+            width: max-content;
+        }
+
+        .cart-png:hover {
+            box-shadow: 0px 0px 4px #000;
+            margin-top: 8px;
+            opacity: 0.8;
+        }
+
+        .Login {
+            width: 90px;
+            height: 30px;
+            border: none;
+            background: #000;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: bold;
+            margin-top: 13px;
+            border-radius: 3px;
+            transition: 0.3s ease;
+        }
+
+        .Login:hover {
+            background: #ff9839;
+            color: #000000;
+        }
+
+        /* home page section  */
+
+        .home-center {
+            justify-content: center;
+            display: flex;
+            align-items: center;
+            padding: 10px;
+        }
+
+        .home-main {
+            padding: 10px;
+            margin-top: 55px;
+        }
+
+        .home-body {
+            display: flex;
+            gap: 90px;
+            padding-left: 20px;
+        }
+
+        .home-left {
+            margin-top: 120px;
+            height: max-content;
+            padding: 5px;
+            width: 320px;
+
+        }
+
+        .home-left h1 {
+            font-size: 45px;
+            width: max-content;
+            height: max-content;
+            padding: 2px;
+        }
+
+        .home-left h2 {
+            font-size: 35px;
+            margin-top: 2px;
+            width: max-content;
+            height: max-content;
+            padding: 2px;
+
+
+        }
+
+        .home-left p {
+            font-size: 12px;
+            word-spacing: 3px;
+            margin-top: 5px;
+        }
+
+        .home-btn {
+            width: 120px;
+            height: 35px;
+            border-radius: 3px;
+            font-size: 13px;
+            font-weight: bold;
+            background: black;
+            color: #fff;
+            border: none;
+            margin-top: 20px;
+            transition: 0.3s ease-in-out;
+        }
+
+        .home-btn:hover {
+            background: #f2aa66;
+            color: #000;
+        }
+
+        .home-right img {
+            width: 600px;
+            height: 565px;
+            border-radius: 5px;
+            box-shadow: 0px 0px 15px #525151;
+        }
+
+        /*   css for feature page    */
+        .feature-heading {
+            font-size: 40px;
+            text-align: center;
+            margin-top: 100px;
+            font-weight: normal;
+            letter-spacing: 2px;
+            word-spacing: 5px;
+        }
+
+        .feature-center {
+            justify-content: center;
+            align-items: center;
+            display: flex;
+            padding: 5px;
+            margin-top: 50px;
+        }
+
+        .feature-main {
+            padding: 5px;
+            width: 1100px;
+        }
+
+        .feature-body {
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 70px;
+        }
+
+        .fcard-body {
+            background: #ffffff;
+            padding: 10px;
+            width: max-content;
+            height: max-content;
+            border-radius: 5px;
+            box-shadow: 0px 0px 25px #4f4f4f;
+            transition: 0.3s ease-in-out;
+        }
+
+        .fcard-body:hover {
+            background: #1c2833;
+            box-shadow: 0px 0px 25px #000000;
+
+            .card-btn {
+                background: #ff9839;
+                color: #000;
+            }
+
+            .fcard-h4 {
+                color: #ffffff;
+            }
+
+            .fcard-p {
+                color: #ffffff;
+            }
+
+        }
+
+        .fcard-right img {
+            height: 250px;
+            width: 250px;
+            border-radius: 5px;
+        }
+
+        .fcard-left {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px;
+        }
+
+        .fcard-flex h4 {
+            font-size: 18px;
+        }
+
+        .fcard-flex p {
+            font-size: 16px;
+            margin-top: 5px;
+        }
+
+        .card-btn {
+            width: 30PX;
+            height: 30PX;
+            font-size: 15px;
+            padding: 5px;
+            font-weight: bold;
+            border-radius: 50%;
+            border: none;
+            background: #000;
+            color: #fff;
+            margin-top: 5px;
+            transition: 0.4s ease;
+        }
+
+
+
+        /*  Sale page css    */
+
+        .sale-center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+
+        .sale-main {
+            padding: 10px;
+
+        }
+
+        
+
+        .sale-body {
+            background: #808b96;
+            display: flex;
+            width: 1350px;
+            justify-content: space-between;
+            margin-top: 50px;
+            height: 400px;
+        }
+
+        .sale-left {
+            height: max-content;
+            width: max-content;
+            padding: 10px;
+            margin-top: 100px;
+            margin-left: 130px;
+        }
+
+        .sale-left h5 {
+            font-size: 10px;
+            letter-spacing: 3px;
+
+        }
+
+        .sale-left h2 {
+            font-size: 35px;
+            word-spacing: 7px;
+            letter-spacing: 3px;
+            margin-top: 15px;
+        }
+
+        .sale-left h1 {
+            font-size: 35px;
+            margin-top: 5px;
+            word-spacing: 7px;
+            letter-spacing: 10px;
+        }
+
+        .sale-btn {
+            width: 100px;
+            height: 35px;
+            border: none;
+            border-radius: 3px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 20px;
+            background: #f2aa66;
+            color: #000;
+            transition: 0.3s;
+        }
+
+        .sale-btn:hover {
+            color: #ffffff;
+            background: #000;
+        }
+
+        .sale-right {
+            padding: 3px;
+            margin-right: 180px;
+        }
+
+        .sale-right img {
+            width: 390px;
+            height: 390px;
+
+        }
+
+        /*  Arrival section  */
+        .new-arrival-heading {
+            font-size: 30px;
+            font-weight: normal;
+            text-align: center;
+            letter-spacing: 2px;
+            word-spacing: 5px;
+            margin-top: 50px;
+        }
+
+        .new-center {
+            justify-content: center;
+            align-items: center;
+            display: flex;
+            padding: 10px;
+        }
+
+        .new-main {
+            padding: 10px;
+            width: max-content;
+            height: max-content;
+            margin-top: 50px;
+        }
+
+        .new-body {
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .new-card-body {
+            padding: 5px;
+            height: max-content;
+            width: max-content;
+            height: max-content;
+            border-radius: 5px;
+            box-shadow: 0px 0px 10px #000000;
+            background: #ffffff;
+            transition: 0.5s ease;
+        }
+
+        .new-card-body:hover {
+            background: #1c2833;
+            box-shadow: 0px 0px 6px #585757;
+            margin-top: 30px;
+
+            .new-h5 {
+                color: #fff
+            }
+
+            .new-h6 {
+                color: #fff;
+            }
+        }
+
+        .new-card-body P {
+            background: #f2aa66;
+            padding: 5PX;
+            font-size: 14PX;
+            width: max-content;
+            height: max-content;
+            position: absolute;
+            font-weight: bold;
+            letter-spacing: 1px;
+            border-radius: 5px 0px 0px 0px;
+        }
+
+        .new-Cimg {
+            height: 300px;
+            width: 280px;
+            border-radius: 5px;
+        }
+
+        .new-card-body h5 {
+            text-align: center;
+            font-size: 15px;
+            font-weight: normal;
+            margin-top: 7px;
+        }
+
+        .new-card-body h6 {
+            text-align: center;
+            margin-top: 5px;
+            padding-bottom: 5px;
+        }
+
+        /*  Brand section  */
+        .brand-center {
+            justify-content: center;
+            align-items: center;
+            display: flex;
+            padding: 5px;
+        }
+
+        .brand-main {
+            padding: 5px;
+            margin-top: 70px;
+        }
+
+        .brand-body {
+            padding: 10px;
+            display: flex;
+            gap: 50px;
+        }
+
+        .brand {
+            background: #f0efef;
+            padding: 2px;
+            border-radius: 5px;
+            box-shadow: 0px 0px 15px #000;
+            transition: 0.4s;
+            margin-top: 10px;
+        }
+
+        .brand:hover {
+            background: #c9b9b9;
+            box-shadow: 0px 0px 15px #686565;
+            margin-top: 0px;
+        }
+
+        .brand-img {
+            width: 130px;
+            height: 90px;
+            mix-blend-mode: darken;
+        }
+
+        /*   fotter */
+        .footer-center {
+            justify-content: center;
+            align-items: center;
+            display: flex;
+            padding: 10px;
+        }
+
+        footer {
+            background: #000;
+            padding: 20px;
+            width: 1240px;
+            height: max-content;
+            margin-top: 100px;
+            border-radius: 3px;
+            box-shadow: 0px 0px 25px #000;
+            transition: 0.4s ease;
+        }
+
+        footer:hover {
+            box-shadow: 0px 0px 50px #312d29;
+
+        }
+
+        .footer-body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 150px;
+            margin-top: 40px;
+            padding-bottom: 50px;
+            border-bottom: 1px solid #e4e0e0;
+        }
+
+        .footer-sec0 p {
+            font-size: 28px;
+            font-weight: bold;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            font-style: italic;
+            padding-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .footer-sec0 h6 {
+            font-size: 10px;
+            letter-spacing: 1px;
+            color: #bab8b8;
+        }
+
+        .fab {
+            color: #000000;
+            margin-right: 10px;
+            background: #fff;
+            padding: 5px;
+            border-radius: 50%;
+            transition: 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .footer-sec1 {
+            display: block;
+        }
+
+        .footer-sec1 p {
+            font-size: 20px;
+            color: #ffffff;
+            font-weight: bold;
+            padding-bottom: 20px;
+            margin-top: 5px;
+        }
+
+        .footer-a a {
+            font-size: 15px;
+            color: #b1b1b1;
+            display: flex;
+            margin-bottom: 8px;
+            width: max-content;
+        }
+
+        .footer-a a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .footer-sec1 .dis {
+            color: transparent;
+        }
+
+        .dis {
+            color: transparent;
+        }
+
+        .rights {
+            color: #a4a3a3;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 12px;
+            letter-spacing: 3px;
+            padding-bottom: 10px;
+            word-spacing: 5px;
+        }
+
+        .fab1:hover {
+            background: rgb(14, 168, 245);
+            color: #fff;
+            box-shadow: 0px 0px 7px #ffffff;
+        }
+
+        .fab2:hover {
+            background: linear-gradient(to right, purple, pink);
+            color: #fff;
+            box-shadow: 0px 0px 7px #ffffff;
+
+        }
+
+        .fab3:hover {
+            background: rgb(14, 168, 245);
+            color: #fff;
+            box-shadow: 0px 0px 7px #ffffff;
+        }
+
+
+
+        /*  Menu Slider*/
+        .profile {
+            background: #383952;
+            height: 100px;
+            padding: 5px;
+            border-top: 1px solid #fff;
+            border-bottom: 1px solid #fff;
+        }
+
+
+        .pro-dis .pro-name {
+            font-size: 25px;
+            font-style: normal;
+            font-family: "poppins", sans-serif;
+            font-weight: normal;
+        }
+
+        .profile h6 {
+            margin-left: 20px;
+            font-size: 13px;
+            font-weight: normal;
+        }
+
+        .pro-dis img {
+            width: 40px;
+            border-radius: 50%;
+            margin-left: 20px;
+
+        }
+
+        .sidepanel {
+            width: 0;
+            position: fixed;
+            z-index: 1;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-color: #171f27;
+            overflow-x: hidden;
+            transition: 0.2s;
+            padding-top: 60px;
+        }
+
+        .menu-1 {
+            border-bottom: 1px solid #f2aa66;
+        }
+
+        .menu-2 {
+            border-bottom: 1px solid #f2aa66;
+            margin-top: 20px;
+        }
+
+        .menu-3 {
+            border-bottom: 1px solid #f2aa66;
+            margin-top: 20px;
+        }
+
+        .menu-4 {
+            border-bottom: 1px solid #f2aa66;
+            margin-top: 20px;
+        }
+
+        .menu-5 {
+            margin-top: 20px;
+            padding-bottom: 150px;
+        }
+
+        .Categories {
+            color: #ff9839;
+            font-size: 20px;
+            padding: 8px 8px 8px 32px;
+            font-weight: bold;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .sidepanel a {
+            margin: 8px 8px 8px 32px;
+            padding: 5px;
+            border-radius: 2px;
+            text-decoration: none;
+            font-size: 13px;
+            color: #969595;
+            display: block;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .sidepanel a:hover {
+            color: #ffffff;
+            background-color: #000000;
+
+        }
+
+        .sidepanel .closebtn {
+            position: absolute;
+            top: 0;
+            right: 25px;
+            font-size: 36px;
+        }
+
+        .openbtn {
+            font-size: 20px;
+            cursor: pointer;
+            color: rgb(0, 0, 0);
+            border: none;
+            margin-bottom: 15px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .openbtn:hover {
+            color: #ff9839;
+        }
+
+        /* Loader Styles */
+        #loader {
+            position: fixed;
+            width: 100%;
+            height: 100vh;
+            background: #000000;
+            opacity: 0.3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+        }
+
+        /* Spinning Animation */
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #ffffff;
+            border-top: 4px solid #000000;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        /* Animation Keyframes */
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+
+
+        /* Hide loader smoothly */
+        .hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+    </style>
+</head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<body onload="hideLoader()">
+
+    <!-- Loader -->
+    <div id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <header>
+        <div class="logo">
+            <div id="mySidepanel" class="sidepanel">
+
+                <div class="profile">
+                    <div class="pro-dis">
+                        <img src="logo.jpg" alt="">
+                        <p class="pro-name">Name</p>
+                    </div>
+                    <h6>email</h6>
+                </div>
+                <div class="colse-fixed">
+                    <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">×</a>
+                </div>
+                <div class="menu-1">
+                    <h1 class="Categories">Category</h1>
+                    <a href="#">Men's Feshion</a>
+                    <a href="#">Women's Feshion</a>
+                    <a href="#">Kids Feshion</a>
+                </div>
+
+                <div class="menu-2">
+                    <h1 class="Categories">Style & Trend</h1>
+                    <a href="#">Streetwear</a>
+                    <a href="#">Vintage</a>
+                    <a href="#">Bohemian</a>
+                    <a href="#">Minimalist Fashion</a>
+                    <a href="#">Luxury / Desidner Fashion</a>
+                </div>
+
+                <div class="menu-3">
+                    <h1 class="Categories">Season Wear</h1>
+                    <a href="#">Summer Wear</a>
+                    <a href="#">Winter Wear</a>
+                    <a href="#">Monsoon Wear</a>
+                </div>
+
+                <div class="menu-4">
+                    <h1 class="Categories">Occasion</h1>
+                    <a href="#">Casual wear</a>
+                    <a href="#">Formal Wear</a>
+                    <a href="#">Party Wear</a>
+                    <a href="#">Ethnic Wear</a>
+                    <a href="#">SportsWear</a>
+                    <a href="#">SleepWear</a>
+                </div>
+
+                <div class="menu-5">
+                    <h1 class="Categories">Help & Setting</h1>
+                    <a href="#">Your Accont</a>
+                    <a href="#">Customer Service</a>
+                    <a href="#">Sign in</a>
+                </div>
+
+            </div>
+            <button class="openbtn" onclick="openNav()">☰</button>
+            <p>Classix</p>
+        </div>
+
+        <div class="nav">
+            <a href="#home">Home</a>
+            <a href="#feature">Featured</a>
+            <a href="#newA">New</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <div class="cart">
+            <img src="market.png" alt="" class="cart-png">
+            <div class="loginsec">
+                <a href="login.html"><input type="button" value="Log in" class="Login"></a>
+            </div>
+        </div>
+    </header>
+
+    <div class="home-center" id="home">
+        <div class="home-main">
+            <div class="home-body">
+
+                <div class="home-left">
+                    <h1>Men's New</h1>
+                    <h2>Arrivals</h2>
+                    <p>New colors, now also avelable in men sizing.</p>
+
+                    <a href="viewColl.html"><input type="button" value="View Collection" class="home-btn"></a>
+                </div>
+
+
+                <div class="home-right">
+                    <img src="1.jpg" alt="">
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <BUTton class="TOP" id="ScrollTop" onclick="ScrollTopbtn()">&#x2191;</BUTton>
+
+    <div id="feature"></div>
+    <h1 class="feature-heading">Featured Categories</h1>
+    <div class="feature-center">
+        <div class="feature-main">
+            <div class="feature-body">
+
+                <div class="fcard-body">
+                    <div class="fcard-right">
+                        <img src="61+cXSQzXYL._AC_UY1100_.jpg" alt="">
+                    </div>
+                    <div class="fcard-left">
+
+                        <div class="fcard-flex">
+                            <h4 class="fcard-h4">Mens</h4>
+                            <p class="fcard-p">Jackets</p>
+                        </div>
+                        <input type="button" value="→" class="card-btn">
+                    </div>
+                </div>
+
+                <div class="fcard-body">
+                    <div class="fcard-right">
+                        <img src="61g0HtgZMNL._AC_UY1100_.jpg" alt="">
+                    </div>
+                    <div class="fcard-left">
+
+                        <div class="fcard-flex">
+                            <h4 class="fcard-h4">Mens</h4>
+                            <p class="fcard-p">T-shirts</p>
+                        </div>
+                        <input type="button" value="→" class="card-btn">
+                    </div>
+                </div>
+
+                <div class="fcard-body">
+                    <div class="fcard-right">
+                        <img src="MenShirts_3_600x.png" alt="">
+                    </div>
+                    <div class="fcard-left">
+
+                        <div class="fcard-flex">
+                            <h4 class="fcard-h4">Mens</h4>
+                            <p class="fcard-p">Shirts</p>
+                        </div>
+                        <input type="button" value="→" class="card-btn">
+                    </div>
+                </div>
+
+            </div>
+            <div class="feature-body">
+
+                <div class="fcard-body">
+                    <div class="fcard-right">
+                        <img src="057A5040 (1).jpg" alt="">
+                    </div>
+                    <div class="fcard-left">
+
+                        <div class="fcard-flex">
+                            <h4 class="fcard-h4">Mens</h4>
+                            <p class="fcard-p">Track Pant</p>
+                        </div>
+                        <input type="button" value="→" class="card-btn">
+                    </div>
+                </div>
+
+                <div class="fcard-body">
+                    <div class="fcard-right">
+                        <img src="1000013705376-Beige-BEIGE-1000013705376_01-2100.jpg" alt="">
+                    </div>
+                    <div class="fcard-left">
+
+                        <div class="fcard-flex">
+                            <h4 class="fcard-h4">Mens</h4>
+                            <p class="fcard-p">Cargo Pant</p>
+                        </div>
+                        <input type="button" value="→" class="card-btn">
+                    </div>
+                </div>
+
+                <div class="fcard-body">
+                    <div class="fcard-right">
+                        <img src="BeigeGurkhaPant_5.jpg" alt="">
+                    </div>
+                    <div class="fcard-left">
+
+                        <div class="fcard-flex">
+                            <h4 class="fcard-h4">Mens</h4>
+                            <p class="fcard-p">Formal Pant</p>
+                        </div>
+                        <input type="button" value="→" class="card-btn">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="sale-center">
+        <div class="sale-main">
+            <div class="sale-body">
+
+                <div class="sale-left">
+                    <h5>SPECIAL SALE IS ON</h5>
+                    <h2>20% OFF</h2>
+                    <h1>NEW ARRIVAL</h1>
+                    <input type="button" value="Shop Now" class="sale-btn">
+                </div>
+
+                <div class="sale-right">
+                    <img src="countdown-fashion-02.png" alt="">
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="newA" style="height: 20px;"></div>
+
+    <h1 class="new-arrival-heading">New Arrivals</h1>
+    <div class="new-center">
+        <div class="new-main">
+            <div class="new-body">
+
+                <div class="new-card-body">
+                    <p>Sale</p>
+                    <img src="Promotional Puma Long Puffer Jackets.jpg" alt="" class="new-Cimg">
+                    <h5 class="new-h5">Lorem ipsum</h5>
+                    <h6 class="new-h6">₹188</h6>
+                </div>
+
+                <div class="new-card-body">
+                    <p>Sale</p>
+                    <img src="outer-clothes-500x500.jpeg" alt="" class="new-Cimg">
+                    <h5 class="new-h5">Lorem ipsum</h5>
+                    <h6 class="new-h6">₹188</h6>
+                </div>
+
+                <div class="new-card-body">
+                    <p>Sale</p>
+                    <img src="f2fd4d65-d2b7-4823-b01d-65e3185c60f5.86bb9cdcf5f4bbcdb9ceb4dc9aeb71e1.jpeg" alt=""
+                        class="new-Cimg">
+                    <h5 class="new-h5">Lorem ipsum</h5>
+                    <h6 class="new-h6">₹188</h6>
+                </div>
+
+                <div class="new-card-body">
+                    <p>Sale</p>
+                    <img src="Aspen-Wool-Cashmere-Track-Pant_800x.jpg" alt="" class="new-Cimg">
+                    <h5 class="new-h5">Lorem ipsum</h5>
+                    <h6 class="new-h6">₹188</h6>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="brand-center">
+        <div class="brand-main">
+            <div class="brand-body">
+
+                <div class="brand">
+                    <img src="guchhi.png" alt="" class="brand-img">
+                </div>
+                <div class="brand">
+                    <img src="zara.png" alt="" class="brand-img">
+                </div>
+                <div class="brand">
+                    <img src="lv.png" alt="" class="brand-img">
+                </div>
+                <div class="brand">
+                    <img src="chanel.jpg" alt="" class="brand-img">
+                </div>
+                <div class="brand">
+                    <img src="prada.png" alt="" class="brand-img">
+                </div>
+                <div class="brand">
+                    <img src="mulberry.jpg" alt="" class="brand-img">
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-center">
+        <footer>
+            <div class="footer-body">
+
+                <div class="footer-sec0">
+                    <p>classix</p>
+                    <h6>Let's Connect With Us</h6>
+                    <ul>
+                        <li class="fab fa-facebook-f  fab1"></li>
+                        <li class="fab fa-instagram fab2"></li>
+                        <li class="fab fa-twitter fab3"></li>
+                    </ul>
+                    <a href="#" class="dis">_</a><br>
+                    <a href="#" class="dis">_</a>
+
+                </div>
+
+                <div class="footer-sec1">
+                    <p>Explore</p>
+                    <div class="footer-a">
+                        <a href="#">Home</a>
+                        <a href="#">featured</a>
+                        <a href="#">New</a>
+                        <a href="#">Contact</a>
+                    </div>
+                </div>
+                <div class="footer-sec1">
+                    <p>Our Services</p>
+                    <div class="footer-a">
+                        <a href="#">Pricing</a>
+                        <a href="#">Free Shipping</a>
+                        <a href="#">Gift Card</a>
+                        <a href="#" class="dis">.</a>
+                    </div>
+                </div>
+                <div class="footer-sec1">
+                    <p>Shopping</p>
+                    <div class="footer-a">
+                        <a href="#">Clothing Store</a>
+                        <a href="#">Tranding Shoes</a>
+                        <a href="#">Accessories</a>
+                        <a href="#">Sale</a>
+                    </div>
+                </div>
+            </div>
+            <p class="rights">&copy;2025.Classix All Rights Reserved</p>
+        </footer>
+    </div>
+
+
+    <script>
+        window.onscroll = function () {
+            let btn = document.getElementById("ScrollTop");
+
+            if (document.body.ScrollTop > 200 || document.getElement.ScrollTop > 200) {
+                btn.style.display = "block";
+            } else {
+                btn.style.display = "none";
+            }
+        };
+
+        function ScrollTopbtn() {
+            window.scrollTo({
+                top: 0,
+                left: 0,
+                behavior: "smooth"
+            });
+        }
+
+
+    </script>
+
+
+    <script>
+        function openNav() {
+            document.getElementById("mySidepanel").style.width = "350px";
+        }
+
+        function closeNav() {
+            document.getElementById("mySidepanel").style.width = "0";
+        }
+    </script>
+
+
+
+    <script>
+        function hideLoader() {
+            setTimeout(() => {
+                document.getElementById("loader").classList.add("hide");
+                setTimeout(() => {
+                    document.getElementById("loader").style.display = "none";
+                    document.getElementById("content").style.display = "block";
+                }, 300); // Wait for the fade-out transition to complete
+            }, 1000); // Loader stays for 2 seconds
+        }
+    </script>
+
+</body>
+
+</html>

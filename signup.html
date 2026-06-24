@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+</head>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        font-family: "poppins", sans-serif;
+    }
+
+    body {
+        background: linear-gradient(rgba(0, 0, 0, 0.50), rgba(0, 0, 0, 0.50)), url(signup/pexels-thirdman-8483487.jpg) no-repeat top left/cover;
+        font-family: Arial, sans-serif;
+        color: #ee9a4c;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .signup-wrapper {
+        text-align: center;
+        width: 350px;
+        padding: 30px;
+        border: 2px solid #f69b41;
+        backdrop-filter: blur(8px);
+        box-shadow: 0px 0px 30px #ffffff;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+    }
+
+    form h2 {
+        font-size: 34px;
+        color: rgb(237, 176, 21);
+        margin-bottom: 20px;
+        text-shadow: 0px 0px 10px #000000;
+        cursor: pointer;
+    }
+
+    .input-field {
+        position: relative;
+        margin: 15px 0;
+        border-bottom: 2px solid rgb(255, 255, 255);
+    }
+
+    .input-field input {
+        width: 100%;
+        height: 40px;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: #fff;
+        font-size: 1rem;
+    }
+
+    .input-field label {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        transform: translateY(-50%);
+        color: rgb(255, 255, 255);
+        font-size: 1rem;
+        pointer-events: none;
+        transition: 0.3s ease;
+    }
+
+    .input-field input:focus~label,
+    .input-field input:valid~label {
+        transform: translateY(-120%);
+        font-size: 0.8rem;
+        top: 10px;
+        color: #ef8929;
+    }
+
+    .password-options {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 25px 0 35px 0;
+        color: rgb(255, 255, 255);
+    }
+
+    .password-options label {
+        display: flex;
+        align-items: center;
+    }
+
+    #remember {
+        accent-color: #ef8929;
+    }
+
+    .password-options label p {
+        margin-left: 8px;
+    }
+
+    .signup-wrapper a {
+        color: rgb(255, 255, 255);
+        text-decoration: none;
+    }
+
+    .signup-wrapper a:hover {
+        color: #ef8929;
+        text-decoration: underline;
+    }
+
+    button {
+        border-radius: 8px;
+        background-color: #000;
+        color: rgb(255, 255, 255);
+        font-weight: 600;
+        font-size: 18px;
+        padding: 12px 20px;
+        transition: 0.6s ease;
+        border: none;
+        cursor: pointer;
+        width: 100%;
+    }
+
+    button:hover {
+        background: #ef8929;
+        color: black;
+    }
+
+    .account-options {
+        text-align: center;
+        margin-top: 30px;
+        color: #fff;
+    }
+
+    .account-options a {
+        color: #ef8929;
+    }
+
+    .account-options a:hover {
+        text-decoration: underline;
+    }
+
+    /* Loader Styles */
+    #loader {
+        position: fixed;
+        width: 100%;
+        height: 100vh;
+        background: #000000;
+        opacity: 0.3;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+    }
+
+    /* Spinning Animation */
+    .spinner {
+        width: 50px;
+        height: 50px;
+        border: 5px solid #ffffff;
+        border-top: 4px solid #000000;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+
+    /* Animation Keyframes */
+    @keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    /* Hide loader smoothly */
+    .hide {
+        opacity: 0;
+        visibility: hidden;
+    }
+</style>
+
+<body onload="hideLoader()">
+
+    <!-- Loader -->
+    <div id="loader">
+        <div class="spinner"></div>
+    </div>
+
+<!--action="javascript:void(0);"-->
+
+    <div class="signup-wrapper">
+        <form id="signupForm"  action="javascript:void(0); onsubmit="submitForm(event)">
+            <h2>Sign Up</h2>
+
+            <div class="input-field">
+                <input type="text" id="username" name="username" required>
+                <label>Enter Username</label>
+            </div>
+
+            <div class="input-field">
+                <input type="email" id="email" name="email" required>
+                <label>Enter Email</label>
+            </div>
+
+            <div class="input-field">
+                <input type="password" id="password" name="password" required>
+                <label>Enter Password</label>
+            </div>
+
+            <div class="input-field">
+                <input type="password" id="confirmPassword" name="confirmPassword" required>
+                <label>Confirm Password</label>
+            </div>
+
+            <div class="password-options">
+                <label for="remember">
+                    <input type="checkbox" id="remember">
+                    <p>Agree to terms and conditions</p>
+                </label>
+            </div>
+
+            <button type="submit">Sign Up</button>
+
+            <div class="account-options">
+                <p>Already have an account? <a href="login.html">Login</a></p>
+            </div>
+        </form>
+    </div>
+
+</body>
+
+<script>
+    function validateForm() {
+        var username = document.getElementById('username').value;
+        var email = document.getElementById('email').value;
+        var password = document.getElementById('password').value;
+        var confirmPassword = document.getElementById('confirmPassword').value;
+
+        // Basic validation rules
+        if (!username || !email || !password || !confirmPassword) {
+            alert('Please fill in all fields.');
+            return false;
+        }
+
+        if (password !== confirmPassword) {
+            alert('Passwords do not match.');
+            return false;
+        }
+
+        // Form is valid
+        return true;
+    }
+
+    function submitForm(event) {
+        event.preventDefault();  // Prevent the default form submission
+
+        // Validate form fields
+        if (validateForm()) {
+            // If validation passes, redirect to the homepage or dashboard
+            window.location.href = "file:///D:/Web%20Site/ecommerce%20web%20page/index.html#home";
+        }
+    }
+
+    function hideLoader() {
+        setTimeout(() => {
+            document.getElementById("loader").classList.add("hide");
+            setTimeout(() => {
+                document.getElementById("loader").style.display = "none";
+                document.getElementById("content").style.display = "block";
+            }, 300); // Wait for the fade-out transition to complete
+        }, 2000); // Loader stays for 2 seconds
+    }
+</script>
+
+</html>

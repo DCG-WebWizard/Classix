@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: "poppins", sans-serif;
+            text-decoration: none;
+        }
+
+        body {
+            background-color: #f4f6f7;
+            overflow-x: hidden;
+            /* Prevents horizontal scrolling */
+            background: url(pexels-pixabay-326576.jpg) no-repeat top left/cover;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            height: 55px;
+            position: fixed;
+            width: 100%;
+            background-color: #eaebec;
+            border-bottom: 2px solid #ffffff;
+            z-index: 1000;
+        }
+
+        .logo {
+            margin-top: 10px;
+            margin-left: 20px;
+            display: flex;
+        }
+
+        .logo p {
+            font-size: 28px;
+            font-weight: bold;
+            font-style: italic;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            margin-left: 20px;
+        }
+
+        .nav {
+            margin-top: 17px;
+        }
+
+        .nav a {
+            color: #000;
+            font-weight: bold;
+            margin-right: 30px;
+            position: relative;
+            transition: 0.3s ease;
+            letter-spacing: 1px;
+
+        }
+
+        .nav a:hover {
+            color: #f2aa66;
+            position: relative;
+        }
+
+        .nav a::before {
+            content: '';
+            top: 100%;
+            left: 0;
+            position: absolute;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: #f2aa66;
+            transition: 0.3s ease;
+        }
+
+        .nav a:hover::before {
+            width: 100%;
+        }
+
+        .cart {
+            height: max-content;
+            margin-right: 20px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .cart-png {
+            height: 26px;
+            cursor: pointer;
+            padding: 5px;
+            margin-top: 10px;
+            border-radius: 50%;
+            transition: 0.3s;
+            width: max-content;
+        }
+
+        .cart-png:hover {
+            box-shadow: 0px 0px 4px #000;
+            margin-top: 8px;
+            opacity: 0.8;
+        }
+
+        .Login {
+            width: 90px;
+            height: 30px;
+            border: none;
+            background: #000;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: bold;
+            margin-top: 13px;
+            border-radius: 3px;
+            transition: 0.3s ease;
+        }
+
+        .Login:hover {
+            color: #000000;
+            background: #f2aa66;
+        }
+
+
+
+        /* Contact Page Contant*/
+        .contact-center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .contact-main {
+            margin-top: 100px;
+            width: 1250px;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0px 0px 30px #000;
+        }
+
+        .contact-body {
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            gap: 100px;
+        }
+
+        .contact-con1 {
+            padding: 5px;
+        }
+
+        .contact-con1 ul li {
+            margin-top: 10px;
+            list-style: none;
+        }
+
+        .contact-con1 ul li h3 {
+            font-size: 16px;
+            padding-bottom: 20px;
+            letter-spacing: 1px;
+            word-spacing: 3px;
+            color: #f2aa66;
+        }
+
+        .contact-con1 ul li a {
+            font-size: 13px;
+            color: #ffffff;
+            transition: 0.2s;
+        }
+
+        .contact-con1 ul li a:hover {
+            color: #f2aa66;
+            text-decoration: underline;
+        }
+
+        .contact-con1 ul li h4 {
+            font-size: 16px;
+            padding-bottom: 20px;
+            letter-spacing: 1px;
+            word-spacing: 3px;
+            margin-top: 20px;
+            color: #f2aa66;
+        }
+
+        .contact-con2 {
+            padding: 10px;
+            justify-content: center;
+            display: flex;
+        }
+
+        form {
+            background: #fff;
+            border-radius: 5px;
+            padding: 20px;
+        }
+
+        form h1 {
+            font-size: 30px;
+            letter-spacing: 1px;
+            padding-bottom: 20px;
+            text-align: center;
+        }
+
+        form .inpt {
+            height: 30px;
+            border-bottom: 1px solid #444444;
+            border-top: none;
+            border-left: none;
+            border-right: none;
+            width: 300px;
+            margin-top: 15px;
+        }
+
+        .mess {
+            width: 300px;
+            margin-top: 20px;
+            height: 80px;
+            border: 1px solid #787474;
+        }
+
+        .cont-sum-btn {
+            width: 100px;
+            height: 40px;
+            background: #f2aa66;
+            color: #000;
+            font-weight: bold;
+            font-size: 14px;
+            border: none;
+            border-radius: 3px;
+            margin-top: 20px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .cont-sum-btn:hover {
+            background: #000;
+            color: #f2aa66;
+        }
+
+        .contact-con3 {
+            margin-top: 100px;
+            padding: 20px;
+            background: #1e5b4a;
+            height: max-content;
+            border-radius: 10px;
+        }
+
+        .contact-con3 h1 {
+            text-align: center;
+            font-size: 30px;
+            color: #f2aa66;
+        }
+
+        .contact-con3 p {
+            text-align: center;
+            font-size: 12px;
+            margin-top: 5px;
+            color: #ffffff;
+        }
+
+        .cont-getbtn {
+            justify-content: center;
+            display: flex;
+        }
+
+        .contact-con3 .get-btn {
+            width: 100px;
+            height: 35px;
+            background: #000;
+            margin-top: 10px;
+            border: none;
+            color: #f2aa66;
+            font-weight: bold;
+            border-radius: 3px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .contact-con3 .get-btn:hover {
+            background: #f2aa66;
+            color: #000;
+        }
+
+
+
+
+         /*   fotter */
+         .footer-center {
+            justify-content: center;
+            align-items: center;
+            display: flex;
+            padding: 10px;
+            background: linear-gradient(to top,rgb(56, 56, 56) 70%, transparent);
+            margin-top: 40px;
+        }
+
+        footer {
+            background: #000;
+            padding: 20px;
+            width: 1240px;
+            height: max-content;
+            margin-top: 100px;
+            border-radius: 3px;
+            box-shadow: 0px 0px 25px #000;
+            transition: 0.4s ease;
+        }
+
+        footer:hover {
+            box-shadow: 0px 0px 50px #312d29;
+
+        }
+
+        .footer-body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 150px;
+            margin-top: 40px;
+            padding-bottom: 50px;
+            border-bottom: 1px solid #e4e0e0;
+        }
+
+        .footer-sec0 p {
+            font-size: 28px;
+            font-weight: bold;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            font-style: italic;
+            padding-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .footer-sec0 h6 {
+            font-size: 10px;
+            letter-spacing: 1px;
+            color: #bab8b8;
+        }
+
+        .fab {
+            color: #000000;
+            margin-right: 10px;
+            background: #fff;
+            padding: 5px;
+            border-radius: 50%;
+            transition: 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .footer-sec1 {
+            display: block;
+        }
+
+        .footer-sec1 p {
+            font-size: 20px;
+            color: #ffffff;
+            font-weight: bold;
+            padding-bottom: 20px;
+            margin-top: 5px;
+        }
+
+        .footer-a a {
+            font-size: 15px;
+            color: #b1b1b1;
+            display: flex;
+            margin-bottom: 8px;
+            width: max-content;
+        }
+
+        .footer-a a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .footer-sec1 .dis {
+            color: transparent;
+        }
+
+        .dis {
+            color: transparent;
+        }
+
+        .rights {
+            color: #a4a3a3;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 12px;
+            letter-spacing: 3px;
+            padding-bottom: 10px;
+            word-spacing: 5px;
+        }
+
+        .fab1:hover {
+            background: rgb(14, 168, 245);
+            color: #fff;
+            box-shadow: 0px 0px 7px #ffffff;
+        }
+
+        .fab2:hover {
+            background: linear-gradient(to right, purple, pink);
+            color: #fff;
+            box-shadow: 0px 0px 7px #ffffff;
+
+        }
+
+        .fab3:hover {
+            background: rgb(14, 168, 245);
+            color: #fff;
+            box-shadow: 0px 0px 7px #ffffff;
+        }
+
+
+
+    </style>
+</head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<body>
+    <header>
+        <div class="logo">
+            <p>Classix</p>
+        </div>
+
+        <div class="nav">
+            <a href="index.html">Home</a>
+            <a href="#feature">Featured</a>
+            <a href="#newA">New</a>
+            <a href="#">Contact</a>
+        </div>
+
+        <div class="cart">
+            <img src="market.png" alt="" class="cart-png">
+            <div class="loginsec">
+                <a href="login.html"><input type="button" value="Log in" class="Login"></a>
+            </div>
+        </div>
+    </header>
+
+
+    <div class="contact-center">
+        <div class="contact-main">
+            <div class="contact-body">
+
+                <div class="contact-con1">
+
+                    <ul>
+                        <li>
+                            <h3>How Can We Help?</h3>
+                        </li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Ordering</a></li>
+                        <li><a href="#">Shipping</a></li>
+                        <li><a href="#">Return + Exchanges</a></li>
+                        <li><a href="#">Sustainability</a></li>
+                        <li>
+                            <h4>Contact</h4>
+                        </li>
+                        <li><a href="#">Return + Exchanges</a></li>
+                        <li><a href="#">International</a></li>
+                        <li><a href="#">Sustainability</a></li>
+                    </ul>
+
+                </div>
+
+                <div class="contact-con2">
+                    <form action="">
+                        <h1>Contact Us</h1>
+
+                        <div class="cont-name">
+                            <input type="text" name="name" id="name" required placeholder="Enter Your Name"
+                                class="inpt">
+                        </div>
+
+                        <div class="cont-email">
+                            <input type="text" name="email" id="email" required placeholder="Enter Your E-mail"
+                                class="inpt">
+                        </div>
+
+                        <div class="cont-phone">
+                            <input type="text" name="password" id="password" required placeholder="Enter Your Phone No"
+                                class="inpt">
+                        </div>
+
+                        <div class="cont-message">
+                            <textarea name="message" id="message" class="mess">
+                            </textarea>
+                        </div>
+
+                        <input type="submit" value="Submit" class="cont-sum-btn">
+
+                    </form>
+                </div>
+
+                <div class="contact-con3">
+                    <h1>Get in Touch</h1>
+                    <p>Have questions about your order, or a general inquiry?</p>
+                    <div class="cont-getbtn">
+                        <input type="button" value="EMAIL US" class="get-btn">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <div class="footer-center">
+        <footer>
+            <div class="footer-body">
+
+                <div class="footer-sec0">
+                    <p>classix</p>
+                    <h6>Let's Connect With Us</h6>
+                    <ul>
+                        <li class="fab fa-facebook-f  fab1"></li>
+                        <li class="fab fa-instagram fab2"></li>
+                        <li class="fab fa-twitter fab3"></li>
+                    </ul>
+                    <a href="#" class="dis">_</a><br>
+                    <a href="#" class="dis">_</a>
+
+                </div>
+
+                <div class="footer-sec1">
+                    <p>Explore</p>
+                    <div class="footer-a">
+                        <a href="#">Home</a>
+                        <a href="#">featured</a>
+                        <a href="#">New</a>
+                        <a href="#">Contact</a>
+                    </div>
+                </div>
+                <div class="footer-sec1">
+                    <p>Our Services</p>
+                    <div class="footer-a">
+                        <a href="#">Pricing</a>
+                        <a href="#">Free Shipping</a>
+                        <a href="#">Gift Card</a>
+                        <a href="#" class="dis">.</a>
+                    </div>
+                </div>
+                <div class="footer-sec1">
+                    <p>Shopping</p>
+                    <div class="footer-a">
+                        <a href="#">Clothing Store</a>
+                        <a href="#">Tranding Shoes</a>
+                        <a href="#">Accessories</a>
+                        <a href="#">Sale</a>
+                    </div>
+                </div>
+            </div>
+            <p class="rights">&copy;2025.Classix All Rights Reserved</p>
+        </footer>
+    </div>
+
+
+</body>
+
+</html>

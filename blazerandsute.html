@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Verdana, sans-serif;
+        }
+
+        .mySlides {
+            display: none;
+        }
+
+        .slider-center {
+            justify-content: center;
+            align-items: center;
+            display: flex;
+        }
+
+        .slider-img {
+            width: 100px;
+            height: 350px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: "poppins", sans-serif;
+            text-decoration: none;
+        }
+
+        body {
+            background-color: #f4f6f7;
+            overflow-x: hidden;
+            /* Prevents horizontal scrolling */
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            height: 55px;
+            position: fixed;
+            width: 100%;
+            background-color: #eaebec;
+            border-bottom: 2px solid #ffffff;
+            z-index: 1000;
+        }
+
+        .logo {
+            margin-top: 10px;
+            margin-left: 20px;
+            display: flex;
+        }
+
+        .logo p {
+            font-size: 28px;
+            font-weight: bold;
+            font-style: italic;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            margin-left: 20px;
+        }
+
+        .nav {
+            margin-top: 17px;
+        }
+
+        .nav a {
+            color: #000;
+            font-weight: bold;
+            margin-right: 30px;
+            position: relative;
+            transition: 0.3s ease;
+
+        }
+
+        .nav a:hover {
+            color: #f2aa66;
+            position: relative;
+        }
+
+        .nav a::before {
+            content: '';
+            top: 100%;
+            left: 0;
+            position: absolute;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: #f2aa66;
+            transition: 0.3s ease;
+        }
+
+        .nav a:hover::before {
+            width: 100%;
+        }
+
+        .cart {
+            height: max-content;
+            margin-right: 20px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .cart-png {
+            height: 30px;
+            cursor: pointer;
+            padding: 5px;
+            margin-top: 10px;
+            border-radius: 50%;
+            transition: 0.3s;
+            width: max-content;
+        }
+
+        .cart-png:hover {
+            box-shadow: 0px 0px 4px #000;
+            margin-top: 8px;
+            opacity: 0.8;
+        }
+
+        .Login {
+            width: 90px;
+            height: 30px;
+            border: none;
+            background: #000;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: bold;
+            margin-top: 13px;
+            border-radius: 3px;
+            transition: 0.3s ease;
+        }
+
+        .Login:hover {
+            background: #ff9839;
+            color: #000000;
+        }
+
+
+        /*  menubar  */
+        .profile {
+            background: #383952;
+            height: 100px;
+            padding: 5px;
+            border-top: 1px solid #fff;
+            border-bottom: 1px solid #fff;
+        }
+
+
+        .pro-dis .pro-name {
+            font-size: 25px;
+            font-style: normal;
+            font-family: "poppins", sans-serif;
+            font-weight: normal;
+        }
+
+        .profile h6 {
+            margin-left: 20px;
+            font-size: 13px;
+            font-weight: normal;
+        }
+
+        .pro-dis img {
+            width: 40px;
+            border-radius: 50%;
+            margin-left: 20px;
+
+        }
+
+        .sidepanel {
+            width: 0;
+            position: fixed;
+            z-index: 1;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-color: #171f27;
+            overflow-x: hidden;
+            transition: 0.2s;
+            padding-top: 60px;
+        }
+
+        .menu-1 {
+            border-bottom: 1px solid #f2aa66;
+        }
+
+        .menu-2 {
+            border-bottom: 1px solid #f2aa66;
+            margin-top: 20px;
+        }
+
+        .menu-3 {
+            border-bottom: 1px solid #f2aa66;
+            margin-top: 20px;
+        }
+
+        .menu-4 {
+            border-bottom: 1px solid #f2aa66;
+            margin-top: 20px;
+        }
+
+        .menu-5 {
+            margin-top: 20px;
+            padding-bottom: 150px;
+        }
+
+        .Categories {
+            color: #ff9839;
+            font-size: 20px;
+            padding: 8px 8px 8px 32px;
+            font-weight: bold;
+            font-style: italic;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .sidepanel a {
+            margin: 8px 8px 8px 32px;
+            padding: 5px;
+            border-radius: 2px;
+            text-decoration: none;
+            font-size: 13px;
+            color: #969595;
+            display: block;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .sidepanel a:hover {
+            color: #ffffff;
+            background-color: #000000;
+
+        }
+
+        .sidepanel .closebtn {
+            position: absolute;
+            top: 0;
+            right: 25px;
+            font-size: 36px;
+        }
+
+        .openbtn {
+            font-size: 20px;
+            cursor: pointer;
+            color: rgb(0, 0, 0);
+            border: none;
+            margin-bottom: 15px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .openbtn:hover {
+            color: #ff9839;
+        }
+
+
+
+        /* Loader Styles */
+        #loader {
+            position: fixed;
+            width: 100%;
+            height: 100vh;
+            background: #000000;
+            opacity: 0.3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+        }
+
+        /* Spinning Animation */
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #ffffff;
+            border-top: 4px solid #000000;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        /* Animation Keyframes */
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+
+
+        /* Hide loader smoothly */
+        .hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /*   cattop  */
+
+        .topmin-category-center {
+            background: #000000;
+            justify-content: center;
+            align-items: center;
+            display: flex;
+        }
+
+        .topmin-main {
+            background: #000000;
+            padding: 13px;
+            width: 1340px;
+        }
+
+        .topmin-body {
+            display: flex;
+        }
+
+        .category {
+            font-size: 20px;
+            letter-spacing: 1px;
+            color: #ffffff;
+            font-weight: bold;
+        }
+
+        .cat-div {
+            display: flex;
+            gap: 50px;
+            padding: 5px;
+            margin-left: 200px;
+        }
+
+        .women-cat {
+            font-weight: bold;
+            font-size: 15px;
+            color: #ffffff;
+        }
+
+        .women-cat:hover {
+            color: #ff9839;
+        }
+
+        .men-cat {
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .men-cat:hover {
+            color: #ff9839;
+        }
+
+        .kid-cat {
+            font-weight: bold;
+            font-size: 15px;
+            color: #ffffff;
+        }
+
+        .kid-cat:hover {
+            color: #ff9839;
+        }
+
+        .Season-cat {
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .Season-cat:hover {
+            color: #ff9839;
+        }
+
+        .ocassion-cat {
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .ocassion-cat:hover {
+            color: #ff9839;
+        }
+
+
+
+        /*   card   */
+        .card-center {
+            justify-content: center;
+            align-items: center;
+            display: flex;
+        }
+
+        .card-main {
+            width: 1350px;
+            display: flex;
+        }
+
+
+        .card-head {
+            display: flex;
+            justify-content: center;
+            border-top: 1px solid #000;
+            border-bottom: 1px solid #000;
+            padding-top: 10px;
+            padding-bottom: 10px;
+            margin-top: 100px;
+        }
+
+        .card-head p {
+            font-size: 35px;
+            word-spacing: 5px;
+            letter-spacing: 3px;
+
+        }
+
+        .card-background {
+            background: #e3e3e3;
+            margin-top: 30px;
+            padding: 10px;
+        }
+
+        .card-body1 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card-body2 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 5px;
+            width: max-content;
+            border-radius: 6px;
+            margin: 5px;
+            transition: 0.4s ease-in-out;
+        }
+
+        .card:hover {
+            background: #000;
+
+            .card-p {
+                color: #fff;
+            }
+
+            .card-h6 {
+                color: #fff;
+            }
+        }
+
+
+        .card img {
+            height: 240px;
+            width: 150px;
+            border-radius: 6px 6px 0px 0px;
+            background: #969595;
+        }
+
+        .card p {
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .card h6 {
+            font-size: 13px;
+            font-weight: normal;
+        }
+
+        .cat-row {
+            background: transparent;
+            width: 250px;
+            padding-left: 20px;
+            padding-top: 10px;
+            margin-right: 15px;
+            border-right: 1px solid #828286;
+            margin-top: 15px;
+        }
+
+        .cat-row p {
+            font-weight: bold;
+            font-size: 15px;
+            color: #000000;
+            padding-bottom: 10px;
+            margin-top: 10px;
+        }
+
+        .ahref-aling {
+            padding-left: 10px;
+            border-bottom: 1px solid #848080;
+            padding-bottom: 10px;
+        }
+
+        .ahref-aling-s1 {
+            padding-left: 15px;
+        }
+
+        .ahref-aling-s2 {
+            padding-left: 15px;
+            border-bottom: 1px solid #848080;
+        }
+
+        .cat-row a {
+            color: #000000;
+            font-size: 12px;
+        }
+
+        .cat-row a:hover {
+            color: #f2831b;
+        }
+
+
+
+        /*   fotter */
+        .footer-center {
+            justify-content: center;
+            align-items: center;
+            display: flex;
+            padding: 10px;
+        }
+
+        footer {
+            background: #000;
+            padding: 20px;
+            width: 1240px;
+            height: max-content;
+            margin-top: 100px;
+            border-radius: 3px;
+            box-shadow: 0px 0px 25px #000;
+            transition: 0.4s ease;
+        }
+
+        footer:hover {
+            box-shadow: 0px 0px 50px #312d29;
+
+        }
+
+        .footer-body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 150px;
+            margin-top: 40px;
+            padding-bottom: 50px;
+            border-bottom: 1px solid #e4e0e0;
+        }
+
+        .footer-sec0 p {
+            font-size: 28px;
+            font-weight: bold;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            font-style: italic;
+            padding-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .footer-sec0 h6 {
+            font-size: 10px;
+            letter-spacing: 1px;
+            color: #bab8b8;
+        }
+
+        .fab {
+            color: #000000;
+            margin-right: 10px;
+            background: #fff;
+            padding: 5px;
+            border-radius: 50%;
+            transition: 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .footer-sec1 {
+            display: block;
+        }
+
+        .footer-sec1 p {
+            font-size: 20px;
+            color: #ffffff;
+            font-weight: bold;
+            padding-bottom: 20px;
+            margin-top: 5px;
+        }
+
+        .footer-a a {
+            font-size: 15px;
+            color: #b1b1b1;
+            display: flex;
+            margin-bottom: 8px;
+            width: max-content;
+        }
+
+        .footer-a a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .footer-sec1 .dis {
+            color: transparent;
+        }
+
+        .dis {
+            color: transparent;
+        }
+
+        .rights {
+            color: #a4a3a3;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 12px;
+            letter-spacing: 3px;
+            padding-bottom: 10px;
+            word-spacing: 5px;
+        }
+
+        .fab1:hover {
+            background: rgb(14, 168, 245);
+            color: #fff;
+            box-shadow: 0px 0px 7px #ffffff;
+        }
+
+        .fab2:hover {
+            background: linear-gradient(to right, purple, pink);
+            color: #fff;
+            box-shadow: 0px 0px 7px #ffffff;
+
+        }
+
+        .fab3:hover {
+            background: rgb(14, 168, 245);
+            color: #fff;
+            box-shadow: 0px 0px 7px #ffffff;
+        }
+
+
+
+        /*   right hand-side-content  */
+
+        .division-for-aling {
+            height: max-content;
+            padding: 10px;
+            border-radius: 5px;
+            width: max-content;
+            margin-left: 0px;
+            width: 1100px;
+        }
+
+        .main-heading {
+            margin-top: 30px;
+            font-size: 30px;
+            word-spacing: 5px;
+            letter-spacing: 3px;
+            color: #000;
+            font-weight: bold;
+        }
+
+        .offer-img-center {
+            justify-content: center;
+            align-items: center;
+            display: flex;
+            background: #000000;
+            margin-top: 10px;
+        }
+
+        .offer-img-main {
+            padding: 5px;
+        }
+
+        .offer-img-body {
+            justify-content: center;
+            display: flex;
+        }
+
+        .offer-img-body img {
+            width: 100%;
+        }
+
+
+
+        /*   top-style-sec   */
+
+        .top-style-center {
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+            padding: 3px;
+        }
+
+        .top-style-main {
+            background: #122c39;
+            padding: 20px;
+
+        }
+
+        .top-style-body {
+            padding: 5px;
+            display: flex;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .top-style-img img {
+            height: 200px;
+            transition: 0.6s ease-in-out;
+            margin-top: 10px;
+        }
+
+        .top-style-img img:hover {
+            opacity: 0.6;
+        }
+
+        .top-style-head {
+            text-align: center;
+            font-size: 40px;
+            color: #ff9839;
+            font-weight: bold;
+            letter-spacing: 2px;
+            word-spacing: 3px;
+            padding-bottom: 20px;
+        }
+
+
+
+        /*   3@rd card  */
+
+        .all-head {
+            display: flex;
+            justify-content: center;
+            border-bottom: 1px solid #000;
+            margin-top: 150px;
+            padding-bottom: 10px;
+        }
+
+        .all-head p {
+            font-size: 40px;
+            font-weight: bold;
+            word-spacing: 7px;
+            letter-spacing: 3px;
+            width: max-content;
+
+        }
+
+        .all-card-center {
+            justify-content: center;
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            margin-top: 50px;
+        }
+
+        .all-card-main {
+            padding: 5px;
+        }
+
+        .all-card-body {
+            padding: 5px;
+            width: 1000px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+
+        .all-card {
+            background: #ffffff;
+            padding: 10px;
+            border-radius: 16px;
+            box-shadow: 0px 0px 30px #7d7a7a;
+            transition: 0.4s;
+            cursor: pointer;
+            margin: 30px;
+        }
+
+        .all-card:hover {
+            background: #000;
+            box-shadow: 0px 0px 50px #000000;
+
+            .all-i1 {
+                background: #ffffff;
+                color: #000000;
+            }
+
+            .all-i2 {
+                background: #f2831b;
+                color: #000;
+            }
+
+            .alltitle p {
+                color: #fff;
+            }
+
+            .alltitle h6 {
+                color: #fff;
+            }
+        }
+
+        .allicon {
+            justify-content: space-between;
+            display: flex;
+            padding-bottom: 5px;
+        }
+
+        .all-i1 {
+            font-size: 15px;
+            font-style: normal;
+            background: #000;
+            color: #fff;
+            padding: 5px;
+            border-radius: 17px;
+            width: 60px;
+            text-align: center;
+            transition: 0.3s;
+            word-spacing: 1px;
+            font-weight: bold;
+        }
+
+        .all-i2 {
+            font-size: 15px;
+            font-style: normal;
+            background-color: #040409;
+            color: #ffffff;
+            font-weight: bold;
+            padding: 5px;
+            border-radius: 50%;
+            width: 30px;
+            text-align: center;
+        }
+
+        .all-card img {
+            height: 300px;
+            width: 200px;
+            border-radius: 20px;
+        }
+
+        .alltitle {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2px;
+            height: max-content;
+        }
+
+        .alltitle p {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .alltitle h6 {
+            font-size: 17px;
+
+        }
+
+
+        /*  min-card  */
+
+
+        .min-card-center {
+            justify-content: center;
+            display: flex;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        .min-card-main {
+            padding: 10px;
+            width: 1100px;
+        }
+
+        .min-card-body {
+            padding: 20px;
+            background: #6c7181;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 50px;
+        }
+
+        .min-card {
+            padding: 5px;
+            width: max-content;
+            margin: 5px;
+        }
+
+        .min-card:hover {
+            opacity: 0.9;
+        }
+
+        .min-card img {
+            height: 150px;
+            width: 150px;
+            border-radius: 50%;
+            transition: 0.4S;
+        }
+
+        .min-card img:hover {
+            height: 140px;
+            width: 140px;
+
+           }
+
+        .min-card-con {
+            background: #f2aa66;
+            padding: 6px;
+            border-radius: 3px;
+            margin-top: 20px;
+        }
+
+        .min-card-con p {
+            font-size: 13px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<body onload="hideLoader()">
+
+    <!-- Loader -->
+    <div id="loader">
+        <div class="spinner"></div>
+    </div>
+
+
+
+    <header>
+        <div class="logo">
+            <div id="mySidepanel" class="sidepanel">
+
+                <div class="profile">
+                    <div class="pro-dis">
+                        <img src="logo.jpg" alt="" class="pro-img">
+                        <p class="pro-name">Name</p>
+                    </div>
+                    <h6>email</h6>
+                </div>
+
+                <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">×</a>
+                <div class="menu-1">
+                    <h1 class="Categories">Category</h1>
+                    <a href="#">Men's Feshion</a>
+                    <a href="#">Women's Feshion</a>
+                    <a href="#">Kids Feshion</a>
+                </div>
+
+                <div class="menu-2">
+                    <h1 class="Categories">Style & Trend</h1>
+                    <a href="#">Streetwear</a>
+                    <a href="#">Vintage</a>
+                    <a href="#">Bohemian</a>
+                    <a href="#">Minimalist Fashion</a>
+                    <a href="#">Luxury / Desidner Fashion</a>
+                </div>
+
+                <div class="menu-3">
+                    <h1 class="Categories">Season Wear</h1>
+                    <a href="#">Summer Wear</a>
+                    <a href="#">Winter Wear</a>
+                    <a href="#">Monsoon Wear</a>
+                </div>
+
+                <div class="menu-4">
+                    <h1 class="Categories">Occasion</h1>
+                    <a href="#">Casual wear</a>
+                    <a href="#">Formal Wear</a>
+                    <a href="#">Party Wear</a>
+                    <a href="#">Ethnic Wear</a>
+                    <a href="#">SportsWear</a>
+                    <a href="#">SleepWear</a>
+                </div>
+
+                <div class="menu-5">
+                    <h1 class="Categories">Help & Setting</h1>
+                    <a href="#">Your Accont</a>
+                    <a href="#">Customer Service</a>
+                    <a href="#">Sign in</a>
+                </div>
+
+            </div>
+            <button class="openbtn" onclick="openNav()">☰</button>
+            <p>Classix</p>
+        </div>
+
+        <div class="nav">
+            <a href="index.html">Home</a>
+            <a href="#feature">Featured</a>
+            <a href="#newA">New</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <div class="cart">
+            <img src="market.png" alt="" class="cart-png">
+            <div class="loginsec">
+                <a href="login.html"><input type="button" value="Log in" class="Login"></a>
+            </div>
+        </div>
+    </header>
+
+
+
+    <div class="topmin-category-center">
+        <div class="topmin-main">
+            <div class="topmin-body">
+
+                <div class="category">
+                    <p>Category</p>
+                </div>
+                <div class="cat-div">
+                    <div class="women-cat">
+                        <p>Women</p>
+                    </div>
+
+                    <div class="men-cat">
+                        <p>Men</p>
+                    </div>
+
+                    <div class="kid-cat">
+                        <p>Kids</p>
+                    </div>
+
+                    <div class="Season-cat">
+                        <p>Season</p>
+                    </div>
+
+                    <div class="ocassion-cat">
+                        <p>Ocassion</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+
+    <div class="card-center">
+        <div class="card-main">
+
+            <div class="cat-row">
+                <p>Men's Clothing</p>
+                <div class="ahref-aling">
+                    <a href="Mens-tshirt.html">Men's T-shirts, Polos & Shirts</a><br>
+                    <a href="jense.html">Men's Jeans</a><br>
+                    <a href="trouser.html">Men's Trousers</a><br>
+                    <a href="shorts.html">Men's Shorts</a><br>
+                    <a href="#" style="color: #f2831b;">Men's Suits & Blazers</a><br>
+                    <a href="sportswear.html">Men's Sportswear</a><br>
+                    <a href="sleepwear.html">Men's Sleep & Lounge Wear</a><br>
+                    <a href="rainwear.html">Men's Rainwear</a><br>
+                    <a href="winter.html">Men’s Winter Wear</a><br>
+                </div>
+
+                <p class="left-row-p">Women's Clothing</p>
+                <div class="ahref-aling">
+                    <a href="">Ethnic Wear</a><br>
+                    <a href="">Western Wear</a><br>
+                    <a href="">Sportswear</a><br>
+                    <a href="">Lingerie</a><br>
+                    <a href="">Sleep & Lounge Wear</a><br>
+                    <a href="">Accessories</a><br>
+                    <a href="">Swim & Beachwear</a><br>
+                    <a href="">Maternity</a><br>
+                    <a href="">Sunglasses & Spectacle</a><br>
+                    <a href="">Frames</a><br>
+                    <a href="">Lingerie & Nightwear</a><br>
+                </div>
+
+                <p class="left-row-p">Kids Clothing</p>
+                <p style="font-size: 13px;">Boys</p>
+
+                <div class="ahref-aling-s1">
+                    <a href=""> Shirts</a><br>
+                    <a href=""> Jeans</a><br>
+                    <a href=""> Pants</a><br>
+                    <a href=""> Shorts</a><br>
+                    <a href=""> Ethnic Wear</a><br>
+                    <a href=""> Sleepwear</a><br>
+                    <a href=""> Clothing Sets</a><br>
+                    <a href=""> Innerwear</a><br>
+                    <a href=""> Suits & Blazers</a><br>
+                    <a href=""> Sportswear</a><br>
+                    <a href=""> Swimwear</a><br>
+                    <a href=""> Accessories</a><br>
+                    <a href=""> Unstitched Fabrics</a><br>
+                    <a href=""> Rainwear</a><br>
+                    <a href=""> School Uniforms</a><br>
+                    <a href=""> Dungarees</a><br>
+                    <a href=""> Sunglasses & Spectacle Frames</a><br>
+                    <a href=""> T-Shirts & Polos</a><br>
+                    <a href=""> Winter Wear</a><br>
+                </div>
+                <p style="font-size: 13px;">Girls</p>
+
+                <div class="ahref-aling-s2">
+                    <a href=""> Tops, T-Shirts & Shirts</a><br>
+                    <a href=""> Dresses & Jumpsuits</a><br>
+                    <a href=""> Jeans</a><br>
+                    <a href=""> Pants</a><br>
+                    <a href=""> Skirts & Shorts</a><br>
+                    <a href=""> Ethnic Wear</a><br>
+                    <a href=""> Sleepwear</a><br>
+                    <a href=""> Clothing Sets</a><br>
+                    <a href=""> Innerwear</a><br>
+                    <a href=""> Shrugs</a><br>
+                    <a href=""> Blazers</a><br>
+                    <a href=""> Sportswear</a><br>
+                    <a href=""> Tights & Leggings</a><br>
+                    <a href=""> Swimwear</a><br>
+                    <a href=""> Accessories</a><br>
+                    <a href=""> Unstitched Fabrics</a><br>
+                    <a href=""> Rainwear</a><br>
+                    <a href=""> School Uniforms</a><br>
+                    <a href=""> Sunglasses & Spectacle Frames</a><br>
+                    <a href=""> Winter Wear</a><br>
+                </div>
+            </div>
+
+            <div class="division-for-aling">
+
+                <p class="main-heading">Men's Suits & Blazers</p>
+                <!--
+
+                <div class="offer-img-center">
+                    <div class="offer-img-main">
+                        <div class="offer-img-body">
+                            <img src="Trousers_1236x556._CB570220401_.png" alt="">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="top-style-center">
+                    <div class="top-style-main">
+                        <p class="top-style-head">Our Top Product's</p>
+
+                        <div class="top-style-body">
+
+                            <div class="top-style-img">
+                                <img src="United_Colors_of_Benetton_978x1394_1709109536994_10._SS500_QL85_FMpng_.png"
+                                    alt="">
+                            </div>
+
+                            <div class="top-style-img">
+                                <img src="allensolly_978x1394_1709140093066_1._SS500_QL85_FMpng_.png" alt="">
+                            </div>
+
+                            <div class="top-style-img">
+                                <img src="pe._SS500_QL85_FMpng_.png" alt="">
+                            </div>
+
+                            <div class="top-style-img">
+                                <img src="Spykar_978x1394_1709109536993_9._SS500_QL85_FMpng_.png" alt="">
+                            </div>
+
+                            <div class="top-style-img">
+                                <img src="American_Eagle_978x1394_1709109536985_0._SS500_QL85_FMpng_.png" alt="">
+                            </div>
+
+                            <div class="top-style-img">
+                                <img src="Jack_and_Jones__978x1394._SS500_QL85_FMpng_.png" alt="">
+                            </div>
+
+                            <div class="top-style-img">
+                                <img src="Pepe_jeans_bau_978x1394._SS500_QL85_FMpng_.png" alt="">
+                            </div>
+
+                            <div class="top-style-img">
+                                <img src="Wrangler_978x1394._SS500_QL85_FMpng_.png" alt="">
+                            </div>
+
+                            <div class="top-style-img">
+                                <img src="Lee_978x1394_1709109536990_5._SS500_QL85_FMpng_.png" alt="">
+                            </div>
+
+                            <div class="top-style-img">
+                                <img src="Levis_bau_978x1394._SS500_QL85_FMpng_.png" alt="">
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+-->
+
+                <div class="min-card-center">
+                    <div class="min-card-main">
+                        <div class="min-card-body">
+
+
+                            <div class="min-card">
+                                <img src="slider/category/blazers/315DUirCV4L._AC._SR240,240.jpg" alt="">
+                                <div class="min-card-con">
+                                    <p>Suit Trousers </p>
+                                </div>
+                            </div>
+
+                            <div class="min-card">
+                                <img src="slider/category/blazers/41Dwn-isdcL._AC._SR240,240.jpg" alt="">
+                                <div class="min-card-con">
+                                    <p>Blazer</p>
+                                </div>
+                            </div>
+
+                            <div class="min-card">
+                                <img src="slider/category/blazers/31WNPpnUrzL._AC._SR240,240.jpg" alt="">
+                                <div class="min-card-con">
+                                    <p>Suit jacket</p>
+                                </div>
+                            </div>
+
+                            <div class="min-card">
+                                <img src="slider/category/blazers/31UkayuaosL._AC._SR240,240.jpg" alt="">
+                                <div class="min-card-con">
+                                    <p>Suit </p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="all-card-center">
+                    <div class="all-card-main">
+                        <div class="all-card-body">
+
+                            <div class="all-card">
+
+                                <div class="allicon">
+                                    <div class="all-i1">
+                                        <p>★ 4.5</p>
+                                    </div>
+                                    <div class="all-i2">
+                                        <p>❤</p>
+                                    </div>
+                                </div>
+
+                                <img src="slider/category/blazers/41Dwn-isdcL._AC._SR360,460.jpg" alt="">
+
+                                <div class="alltitle">
+                                    <p>Basic item</p>
+                                    <h6>₹159</h6>
+                                </div>
+
+                            </div>
+
+
+                            <div class="all-card">
+
+                                <div class="allicon">
+                                    <div class="all-i1">
+                                        <p>★ 4.5</p>
+                                    </div>
+                                    <div class="all-i2">
+                                        <p>❤</p>
+                                    </div>
+                                </div>
+
+                                <img src="slider/category/blazers/513wNYojOqL._AC._SR360,460.jpg" alt="">
+
+                                <div class="alltitle">
+                                    <p>Basic item</p>
+                                    <h6>₹159</h6>
+                                </div>
+
+                            </div>
+
+
+                            <div class="all-card">
+
+                                <div class="allicon">
+                                    <div class="all-i1">
+                                        <p>★ 4.5</p>
+                                    </div>
+                                    <div class="all-i2">
+                                        <p>❤</p>
+                                    </div>
+                                </div>
+
+                                <img src="slider/category/blazers/51Iq8uz4gkL._AC._SR360,460.jpg" alt="">
+
+                                <div class="alltitle">
+                                    <p>Basic item</p>
+                                    <h6>₹159</h6>
+                                </div>
+
+                            </div>
+
+
+                            <div class="all-card">
+
+                                <div class="allicon">
+                                    <div class="all-i1">
+                                        <p>★ 4.5</p>
+                                    </div>
+                                    <div class="all-i2">
+                                        <p>❤</p>
+                                    </div>
+                                </div>
+
+                                <img src="slider/category/blazers/81uP7sktV+L._AC._SR360,460.jpg" alt="">
+
+                                <div class="alltitle">
+                                    <p>Basic item</p>
+                                    <h6>₹159</h6>
+                                </div>
+
+                            </div>
+
+
+                            <div class="all-card">
+
+                                <div class="allicon">
+                                    <div class="all-i1">
+                                        <p>★ 4.5</p>
+                                    </div>
+                                    <div class="all-i2">
+                                        <p>❤</p>
+                                    </div>
+                                </div>
+
+                                <img src="slider/category/blazers/41-0-VOfLEL._AC._SR360,460.jpg" alt="">
+
+                                <div class="alltitle">
+                                    <p>Basic item</p>
+                                    <h6>₹159</h6>
+                                </div>
+
+                            </div>
+
+
+                            <div class="all-card">
+
+                                <div class="allicon">
+                                    <div class="all-i1">
+                                        <p>★ 4.5</p>
+                                    </div>
+                                    <div class="all-i2">
+                                        <p>❤</p>
+                                    </div>
+                                </div>
+
+                                <img src="slider/category/blazers/51uDxiYq50L._AC._SR360,460.jpg" alt="">
+
+                                <div class="alltitle">
+                                    <p>Basic item</p>
+                                    <h6>₹159</h6>
+                                </div>
+
+                            </div>
+
+
+
+
+
+
+
+
+                            <div class="all-card">
+
+                                <div class="allicon">
+                                    <div class="all-i1">
+                                        <p>★ 4.5</p>
+                                    </div>
+                                    <div class="all-i2">
+                                        <p>❤</p>
+                                    </div>
+                                </div>
+
+                                <img src="slider/category/blazers/61g5tfxVkiL._AC._SR360,460.jpg" alt="">
+
+                                <div class="alltitle">
+                                    <p>Basic item</p>
+                                    <h6>₹159</h6>
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="all-card">
+
+                                <div class="allicon">
+                                    <div class="all-i1">
+                                        <p>★ 4.5</p>
+                                    </div>
+                                    <div class="all-i2">
+                                        <p>❤</p>
+                                    </div>
+                                </div>
+
+                                <img src="slider/category/blazers/51u7xMDneLL._AC._SR360,460.jpg" alt="">
+
+                                <div class="alltitle">
+                                    <p>Basic item</p>
+                                    <h6>₹159</h6>
+                                </div>
+
+                            </div>
+
+
+
+
+
+                            <div class="all-card">
+
+                                <div class="allicon">
+                                    <div class="all-i1">
+                                        <p>★ 4.5</p>
+                                    </div>
+                                    <div class="all-i2">
+                                        <p>❤</p>
+                                    </div>
+                                </div>
+
+                                <img src="slider/category/blazers/51NmbGscfBL._AC._SR360,460.jpg" alt="">
+
+                                <div class="alltitle">
+                                    <p>Basic item</p>
+                                    <h6>₹159</h6>
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="all-card">
+
+                                <div class="allicon">
+                                    <div class="all-i1">
+                                        <p>★ 4.5</p>
+                                    </div>
+                                    <div class="all-i2">
+                                        <p>❤</p>
+                                    </div>
+                                </div>
+
+                                <img src="slider/category/blazers/510uLWntclL._AC._SR360,460.jpg" alt="">
+
+                                <div class="alltitle">
+                                    <p>Basic item</p>
+                                    <h6>₹159</h6>
+                                </div>
+
+                            </div>
+
+
+
+
+
+                            <div class="all-card">
+
+                                <div class="allicon">
+                                    <div class="all-i1">
+                                        <p>★ 4.5</p>
+                                    </div>
+                                    <div class="all-i2">
+                                        <p>❤</p>
+                                    </div>
+                                </div>
+
+                                <img src="slider/category/blazers/5105r3GcBAL._AC._SR360,460.jpg" alt="">
+
+                                <div class="alltitle">
+                                    <p>Basic item</p>
+                                    <h6>₹159</h6>
+                                </div>
+
+                            </div>
+
+
+
+
+
+                            <div class="all-card">
+
+                                <div class="allicon">
+                                    <div class="all-i1">
+                                        <p>★ 4.5</p>
+                                    </div>
+                                    <div class="all-i2">
+                                        <p>❤</p>
+                                    </div>
+                                </div>
+
+                                <img src="slider/category/blazers/31GcVP1DMLL._AC_UL320_.jpg" alt="">
+
+                                <div class="alltitle">
+                                    <p>Basic item</p>
+                                    <h6>₹159</h6>
+                                </div>
+
+                            </div>
+
+
+
+
+
+                            <div class="all-card">
+
+                                <div class="allicon">
+                                    <div class="all-i1">
+                                        <p>★ 4.5</p>
+                                    </div>
+                                    <div class="all-i2">
+                                        <p>❤</p>
+                                    </div>
+                                </div>
+
+                                <img src="slider/category/blazers/617-aN351UL._AC_UL320_.jpg" alt="">
+
+                                <div class="alltitle">
+                                    <p>Basic item</p>
+                                    <h6>₹159</h6>
+                                </div>
+
+                            </div>
+
+
+
+
+
+                            <div class="all-card">
+
+                                <div class="allicon">
+                                    <div class="all-i1">
+                                        <p>★ 4.5</p>
+                                    </div>
+                                    <div class="all-i2">
+                                        <p>❤</p>
+                                    </div>
+                                </div>
+
+                                <img src="slider/category/blazers/61cdMgFATJL._AC_UL320_.jpg" alt="">
+
+                                <div class="alltitle">
+                                    <p>Basic item</p>
+                                    <h6>₹159</h6>
+                                </div>
+
+                            </div>
+
+                            <div class="all-card">
+
+                                <div class="allicon">
+                                    <div class="all-i1">
+                                        <p>★ 4.5</p>
+                                    </div>
+                                    <div class="all-i2">
+                                        <p>❤</p>
+                                    </div>
+                                </div>
+
+                                <img src="slider/category/blazers/61R8lRxZBdL._AC_UL320_.jpg" alt="">
+
+                                <div class="alltitle">
+                                    <p>Basic item</p>
+                                    <h6>₹159</h6>
+                                </div>
+
+                            </div>
+                            <div class="all-card">
+
+                                <div class="allicon">
+                                    <div class="all-i1">
+                                        <p>★ 4.5</p>
+                                    </div>
+                                    <div class="all-i2">
+                                        <p>❤</p>
+                                    </div>
+                                </div>
+
+                                <img src="slider/category/blazers/61HnrzU5XgL._AC_UL320_.jpg" alt="">
+
+                                <div class="alltitle">
+                                    <p>Basic item</p>
+                                    <h6>₹159</h6>
+                                </div>
+
+                            </div>
+                            <div class="all-card">
+
+                                <div class="allicon">
+                                    <div class="all-i1">
+                                        <p>★ 4.5</p>
+                                    </div>
+                                    <div class="all-i2">
+                                        <p>❤</p>
+                                    </div>
+                                </div>
+
+                                <img src="slider/category/blazers/61mgXT5pBWL._AC_UL320_.jpg" alt="">
+
+                                <div class="alltitle">
+                                    <p>Basic item</p>
+                                    <h6>₹159</h6>
+                                </div>
+
+                            </div>
+                            <div class="all-card">
+
+                                <div class="allicon">
+                                    <div class="all-i1">
+                                        <p>★ 4.5</p>
+                                    </div>
+                                    <div class="all-i2">
+                                        <p>❤</p>
+                                    </div>
+                                </div>
+
+                                <img src="slider/category/blazers/51IwBkIDbtS._AC_UL320_.jpg" alt="">
+
+                                <div class="alltitle">
+                                    <p>Basic item</p>
+                                    <h6>₹159</h6>
+                                </div>
+
+                            </div>
+                            <div class="all-card">
+
+                                <div class="allicon">
+                                    <div class="all-i1">
+                                        <p>★ 4.5</p>
+                                    </div>
+                                    <div class="all-i2">
+                                        <p>❤</p>
+                                    </div>
+                                </div>
+
+                                <img src="slider/category/blazers/41Ul3T-M-dL._AC_UL320_.jpg" alt="">
+
+                                <div class="alltitle">
+                                    <p>Basic item</p>
+                                    <h6>₹159</h6>
+                                </div>
+
+                            </div>
+                            <div class="all-card">
+
+                                <div class="allicon">
+                                    <div class="all-i1">
+                                        <p>★ 4.5</p>
+                                    </div>
+                                    <div class="all-i2">
+                                        <p>❤</p>
+                                    </div>
+                                </div>
+
+                                <img src="slider/category/blazers/61HfpNJ81gL._AC_UL320_.jpg" alt="">
+
+                                <div class="alltitle">
+                                    <p>Basic item</p>
+                                    <h6>₹159</h6>
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="all-card">
+
+                                <div class="allicon">
+                                    <div class="all-i1">
+                                        <p>★ 4.5</p>
+                                    </div>
+                                    <div class="all-i2">
+                                        <p>❤</p>
+                                    </div>
+                                </div>
+
+                                <img src="slider/category/blazers/61NniDk2umL._AC_UL320_.jpg" alt="">
+
+                                <div class="alltitle">
+                                    <p>Basic item</p>
+                                    <h6>₹159</h6>
+                                </div>
+
+                            </div>
+
+
+
+
+
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+
+
+    <div class="footer-center">
+        <footer>
+            <div class="footer-body">
+
+                <div class="footer-sec0">
+                    <p>classix</p>
+                    <h6>Let's Connect With Us</h6>
+                    <ul>
+                        <li class="fab fa-facebook-f  fab1"></li>
+                        <li class="fab fa-instagram fab2"></li>
+                        <li class="fab fa-twitter fab3"></li>
+                    </ul>
+                    <a href="#" class="dis">_</a><br>
+                    <a href="#" class="dis">_</a>
+
+                </div>
+
+                <div class="footer-sec1">
+                    <p>Explore</p>
+                    <div class="footer-a">
+                        <a href="#">Home</a>
+                        <a href="#">featured</a>
+                        <a href="#">New</a>
+                        <a href="#">Contact</a>
+                    </div>
+                </div>
+                <div class="footer-sec1">
+                    <p>Our Services</p>
+                    <div class="footer-a">
+                        <a href="#">Pricing</a>
+                        <a href="#">Free Shipping</a>
+                        <a href="#">Gift Card</a>
+                        <a href="#" class="dis">.</a>
+                    </div>
+                </div>
+                <div class="footer-sec1">
+                    <p>Shopping</p>
+                    <div class="footer-a">
+                        <a href="#">Clothing Store</a>
+                        <a href="#">Tranding Shoes</a>
+                        <a href="#">Accessories</a>
+                        <a href="#">Sale</a>
+                    </div>
+                </div>
+            </div>
+            <p class="rights">&copy;2025.Classix All Rights Reserved</p>
+        </footer>
+    </div>
+
+
+
+
+    <!-- FOR MENU BAR -->
+    <script>
+        function openNav() {
+            document.getElementById("mySidepanel").style.width = "350px";
+        }
+
+        function closeNav() {
+            document.getElementById("mySidepanel").style.width = "0";
+        }
+    </script>
+
+
+    <!-- FOR BEFORE LODER -->
+    <script>
+        function hideLoader() {
+            setTimeout(() => {
+                document.getElementById("loader").classList.add("hide");
+                setTimeout(() => {
+                    document.getElementById("loader").style.display = "none";
+                    document.getElementById("content").style.display = "block";
+                }, 500); // Wait for the fade-out transition to complete
+            }, 1000); // Loader stays for 1 seconds
+        }
+
+    </script>
+
+
+
+</body>
+
+</html>
